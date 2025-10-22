@@ -5,6 +5,10 @@ const { webpack } = new TransformPages()
 // const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin
 const CopyWebpackPlugin = require('copy-webpack-plugin')
 
+if (process.env.NODE_ENV === 'development') {
+  process.env.TAILWIND_MODE = 'watch'
+}
+
 module.exports = {
   configureWebpack: {
     plugins: [
